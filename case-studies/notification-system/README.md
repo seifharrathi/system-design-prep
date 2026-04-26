@@ -91,7 +91,7 @@
 
 ## 4. 🔌 API Design
 
-```http id="nh7c3x"
+```http
 POST /notifications/send
 PUT /notifications/settings
 ```
@@ -122,6 +122,11 @@ PUT /notifications/settings
 
   * Distributes messages across channels
 
+💡 Note:
+Kafka decouples producers and consumers, allowing the system to handle high throughput and failures independently.
+
+---
+
 * **Channel Handlers**
 
   * SMS Handler
@@ -129,9 +134,19 @@ PUT /notifications/settings
   * iOS Handler
   * Android Handler
 
+💡 Note:
+Separating handlers per channel allows independent scaling and failure isolation.
+
+---
+
 * **External Providers**
 
   * SMS, Email, Push services
+
+⚠️ Real-world Constraint:
+External providers often have rate limits and may throttle requests.
+
+---
 
 * **Database (PostgreSQL)**
 
@@ -165,6 +180,9 @@ PUT /notifications/settings
 6. → Publish event to Kafka
 7. → Kafka routes to channel topic
 
+⚠️ Real-world Constraint:
+High traffic may require throttling to avoid overwhelming downstream systems.
+
 ---
 
 ### 📤 Delivery Flow
@@ -175,6 +193,9 @@ PUT /notifications/settings
 4. If failure → retry
 5. If max retries exceeded → send to Dead Letter Queue
 
+⚠️ Edge Case:
+A message may be delivered multiple times due to retries → requires idempotency handling.
+
 ---
 
 ## 7. 🔒 Consistency & Reliability
@@ -183,6 +204,9 @@ PUT /notifications/settings
 * Retry mechanism with backoff
 * Dead Letter Queue for failed messages
 * Idempotency handling to avoid duplicates
+
+💡 Note:
+At-least-once delivery ensures no message loss, but duplicates must be handled.
 
 ---
 
@@ -194,6 +218,9 @@ PUT /notifications/settings
 * Redis caching → reduce DB load
 * Independent scaling per channel
 
+🧠 Trade-off:
+Kafka improves scalability but introduces operational complexity (partitioning, monitoring).
+
 ---
 
 ## 9. 🔥 Failure Handling
@@ -202,6 +229,9 @@ PUT /notifications/settings
 * Service crash → Kafka retains messages
 * Message failure → DLQ
 * Temporary issues → exponential backoff
+
+⚠️ Real-world Constraint:
+External providers can fail unpredictably or return errors intermittently.
 
 ---
 
@@ -212,6 +242,9 @@ PUT /notifications/settings
 * Hot users (many notifications)
 * Retry storms
 
+💡 Note:
+Hot users or large campaigns can create uneven load across partitions.
+
 ---
 
 ## 11. 🧠 Trade-offs
@@ -220,6 +253,9 @@ PUT /notifications/settings
 * Kafka adds complexity but ensures durability
 * Eventual consistency vs real-time delivery
 * Multiple handlers increase flexibility but add overhead
+
+💡 Insight:
+In distributed systems, avoiding data loss is usually more important than avoiding duplicates.
 
 ---
 
@@ -258,6 +294,16 @@ PUT /notifications/settings
 * 1M messages/sec peak
 * Multiple channels
 * High availability
+
+---
+
+## ⚠️ Common Mistakes
+
+* Sending notifications synchronously (does not scale)
+* Not handling retries and failures
+* Ignoring provider rate limits
+* Not designing for idempotency
+* Coupling notification logic with business logic
 
 ---
 

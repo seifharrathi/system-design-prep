@@ -4,7 +4,21 @@ Use this template to approach any system design problem in a structured, scalabl
 
 ---
 
+## ⏱️ Suggested Time Allocation
+
+* Requirements → 5 min
+* Estimations → 5 min
+* High-Level Design → 10 min
+* Deep Dive → 10–15 min
+* Scaling + Trade-offs → 10 min
+
+---
+
 ## 1. 📋 Requirements
+
+💬 What to say:
+
+> “Let me clarify the requirements first…”
 
 ### ✅ Functional Requirements
 
@@ -38,15 +52,28 @@ What should the system do?
 
 ---
 
+🧠 Checkpoint:
+
+* Did I clarify all requirements?
+* Did I ask about scale?
+
+---
+
 ## 2. 📊 Estimations
 
 Define system scale (very important):
 
-* Daily active users (DAU):
-* Requests per second (RPS):
-* Peak traffic:
-* Data generated per day:
-* Storage per year:
+* Daily active users (DAU)
+* Requests per second (RPS)
+* Peak traffic
+* Data generated per day
+* Storage per year
+
+---
+
+🧠 Checkpoint:
+
+* Do I understand the scale?
 
 ---
 
@@ -81,14 +108,19 @@ GET /resource/{id}
 GET /users/{id}/resources
 ```
 
-**Notes:**
+💡 Notes:
 
 * Use JWT for authentication
+* Keep APIs resource-based
 * Define request/response clearly
 
 ---
 
 ## 5. 🏗️ High-Level Architecture
+
+💬 What to say:
+
+> “I’ll start with a high-level design…”
 
 ### 🔹 Entry Layer
 
@@ -122,6 +154,13 @@ GET /users/{id}/resources
 
 ---
 
+🧠 Goal:
+
+* Keep services **stateless**
+* Separate responsibilities clearly
+
+---
+
 ## 6. 🔄 Data Flow
 
 ### 🔹 Synchronous Flow
@@ -143,12 +182,23 @@ GET /users/{id}/resources
 
 ---
 
+🧠 Checkpoint:
+
+* Is the flow clear and logical?
+
+---
+
 ## 7. ⚡ Consistency & Concurrency
 
 * Strong vs Eventual consistency
-* Idempotency (avoid duplicate processing)
+* Idempotency (avoid duplicates)
 * Distributed locks (e.g., Redis)
 * Retry mechanisms
+
+---
+
+💡 Note:
+Concurrency issues often appear in **high-traffic systems** (e.g., booking, payments)
 
 ---
 
@@ -156,13 +206,14 @@ GET /users/{id}/resources
 
 ### Techniques:
 
-* Horizontal scaling (multiple service instances)
+* Horizontal scaling (stateless services)
 * Load balancing
 * Caching (Redis)
-* Database scaling:
 
-  * Read replicas
-  * Sharding
+### Database scaling:
+
+* Read replicas
+* Sharding
 
 ---
 
@@ -207,6 +258,24 @@ Explain design decisions:
 
 ---
 
+## ⚡ Default Choices (Interview Shortcuts)
+
+* Cache → Redis
+* Queue → Kafka
+* Database → PostgreSQL
+* API → REST
+
+---
+
+## ⚠️ Common Mistakes
+
+* Jumping into design too early
+* Ignoring scale
+* Not explaining trade-offs
+* Overcomplicating the system
+
+---
+
 ## 🎯 Interview Tips
 
 * Start simple → then scale
@@ -215,6 +284,13 @@ Explain design decisions:
 * Talk through trade-offs clearly
 * Mention bottlenecks early
 * Keep system modular
+
+---
+
+## 💡 Key Insight
+
+Good system design is not about the perfect architecture —
+it’s about **clear thinking, trade-offs, and communication**.
 
 ---
 

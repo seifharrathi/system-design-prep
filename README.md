@@ -36,6 +36,51 @@ Follow this order for the best experience:
 
 ---
 
+## 🧭 Learning Roadmap
+
+A suggested 4-week plan to prepare effectively:
+
+### Week 1 — Fundamentals
+
+* [Scalability](./fundamentals/scalability.md)
+* [Caching](./fundamentals/caching.md)
+* [Load Balancing](./fundamentals/load-balancing.md)
+* [Databases](./fundamentals/databases.md)
+
+---
+
+### Week 2 — Structure & Thinking
+
+* [System Design Template](./templates/system-design-template.md)
+* [Answer Framework](./interview-guide/answer-framework.md)
+
+---
+
+### Week 3 — Case Studies
+
+* [🎟️ Ticketing System](./case-studies/ticketing-system/README.md)
+* [🔔 Notification System](./case-studies/notification-system/README.md)
+
+---
+
+### Week 4 — Interview Practice
+
+* [Common Questions](./interview-guide/common-questions.md)
+* [System Design Q&A](./interview-prep/system-design-qna.md)
+* Practice mock interviews
+
+---
+
+### 🎯 Outcome
+
+By the end, you should be able to:
+
+* Structure system design answers clearly
+* Explain trade-offs confidently
+* Handle follow-up questions in interviews
+
+---
+
 ## 📚 Repository Structure
 
 ### 🧠 Fundamentals
@@ -80,13 +125,8 @@ Real-world systems with complete breakdowns:
 Learn how to **approach and answer system design questions**:
 
 * 🧭 [How to Approach](./interview-guide/how-to-approach.md)
-  Step-by-step method to structure answers
-
 * ❓ [Common Questions](./interview-guide/common-questions.md)
-  Frequently asked system design & backend questions
-
 * 🧠 [Answer Framework](./interview-guide/answer-framework.md)
-  A reusable structure to answer any design problem
 
 ---
 

@@ -81,7 +81,7 @@ Before starting the design, I clarify:
 
 ## 4. 🔌 API Design
 
-```http
+```http id="q1z8ds"
 GET /events/{eventId}
 GET /search?term=&location=
 
@@ -103,6 +103,11 @@ POST /booking/payment
 
   * Uses Elasticsearch for fast search
 
+💡 Note:
+Search is separated from booking because it is read-heavy and can tolerate eventual consistency.
+
+---
+
 * **Event Service**
 
   * Manages event data
@@ -110,6 +115,8 @@ POST /booking/payment
 * **Booking Service**
 
   * Handles reservation + payment
+
+---
 
 * **Database (PostgreSQL)**
 
@@ -119,9 +126,17 @@ POST /booking/payment
 
   * Cache + distributed lock
 
+💡 Note:
+Redis is used for locking because it provides low-latency coordination between services.
+
+---
+
 * **Payment Service**
 
   * External system (Stripe)
+
+⚠️ Real-world Constraint:
+Payment providers can fail or have rate limits, requiring retries and fallback handling.
 
 ---
 
@@ -153,6 +168,14 @@ Below is the high-level design:
 5. If success → mark ticket as booked
 6. If failure → release ticket
 
+⚠️ Edge Case:
+If a user holds a ticket but doesn’t complete payment, the ticket must be released after a timeout.
+
+---
+
+💡 Note:
+The Redis lock ensures only one user can reserve a ticket at a time.
+
 ---
 
 ## 7. 🔒 Consistency & Concurrency
@@ -161,6 +184,9 @@ Below is the high-level design:
 * TTL ensures temporary reservation
 * Idempotency keys prevent duplicate requests
 * DB transactions ensure correctness
+
+🧠 Trade-off:
+Strong consistency is required for booking, even if it increases latency.
 
 ---
 
@@ -175,6 +201,9 @@ Below is the high-level design:
   * Sharding (if needed)
 * CDN for static content
 
+🧠 Trade-off:
+Separating search and booking improves scalability but adds system complexity.
+
 ---
 
 ## 9. 🔥 Failure Handling
@@ -183,6 +212,9 @@ Below is the high-level design:
 * Lock expiration → ticket becomes available
 * Service crash → retry with idempotency
 * External service failure → retry with backoff
+
+⚠️ Real-world Constraint:
+Network failures or payment delays can lead to temporary inconsistencies.
 
 ---
 
@@ -193,6 +225,9 @@ Below is the high-level design:
 * Hot events causing uneven traffic
 * Search indexing delays
 
+💡 Note:
+Popular events can create traffic spikes that stress specific components.
+
 ---
 
 ## 11. 🧠 Trade-offs
@@ -201,6 +236,9 @@ Below is the high-level design:
 * Redis lock adds latency but ensures correctness
 * Elasticsearch is eventually consistent
 * External payment adds dependency
+
+💡 Insight:
+Preventing double booking is more important than minimizing latency in booking systems.
 
 ---
 
@@ -239,6 +277,15 @@ Below is the high-level design:
 * 50K requests/sec peak
 * 100K concurrent bookings
 * 99.9% availability
+
+---
+
+## ⚠️ Common Mistakes
+
+* Ignoring concurrency and double booking issues
+* Not releasing tickets after failed payment
+* Treating search and booking the same (they have different requirements)
+* Not handling traffic spikes for popular events
 
 ---
 
