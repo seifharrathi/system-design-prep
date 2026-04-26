@@ -1,29 +1,38 @@
 # 🚀 System Design Interview Preparation
 
-A structured, practical, and interview-focused repository to prepare for **system design interviews**.
+A structured, practical, and interview-focused repository to help you **learn, practice, and master system design interviews**.
 
 ---
 
 ## 🎯 Goal
 
-This repository is designed to help you:
+This repository helps you:
 
 * Build strong system design fundamentals
 * Learn how to structure answers in interviews
 * Practice real-world system design problems
-* Understand trade-offs and scalability concepts
+* Understand trade-offs, scalability, and reliability
 
 ---
 
-## 🧭 How to Use This Repo
+## 🧭 Learning Path (Start Here)
 
-Follow this order for best results:
+Follow this order for the best experience:
 
-1. **📚 [Fundamentals](fundamentals)** → Learn core concepts (scalability, caching, databases, etc.) 
-2. **🧩 [Template](templates)** → Understand how to structure a system design answer
-3. **🏗️ [Case Studies](case-studies)** → Apply concepts to real systems
-4. **🎤 [Interview Prep ](interview-prep)** → Practice questions and answers
-5. **🧑‍💼 [Feedback Guide](interview-prep/interview-feedback.md)** → Understand how interviewers evaluate you
+1. **📚 [Fundamentals](./fundamentals/)**
+   Learn core concepts (scalability, caching, databases, etc.)
+
+2. **🧩 [System Design Template](./templates/system-design-template.md)**
+   Learn how to structure your answers
+
+3. **🏗️ [Case Studies](./case-studies/)**
+   Apply concepts to real-world systems
+
+4. **🎤 [Interview Guide](./interview-guide/)**
+   Learn how to think and communicate in interviews
+
+5. **🧑‍💼 [Interview Feedback](./interview-prep/interview-feedback.md)**
+   Understand how you’ll be evaluated
 
 ---
 
@@ -31,65 +40,92 @@ Follow this order for best results:
 
 ### 🧠 Fundamentals
 
-Core system design concepts:
+Core building blocks of system design:
 
-* Scalability
-* Caching
-* Load Balancing
-* Databases
+* [Scalability](./fundamentals/scalability.md)
+* [Caching](./fundamentals/caching.md)
+* [Load Balancing](./fundamentals/load-balancing.md)
+* [Databases](./fundamentals/databases.md)
 
 ---
 
 ### 🧩 Templates
 
-Reusable system design template + diagrams to structure your answers.
+Reusable tools to structure your answers:
+
+* [System Design Template](./templates/system-design-template.md)
+* [Diagram Template (PNG)](./templates/diagrams/template.png)
+* [Diagram Template (draw.io)](./templates/diagrams/template.drawio)
 
 ---
 
 ### 🏗️ Case Studies
 
-Real-world system design examples:
+Real-world systems with complete breakdowns:
 
-* 🎟️ [Ticketing System](case-studies/ticketing-system/README.md)
-* 🔔 [Notification System](case-studies/notification-system/README.md)
+#### 🎟️ Ticketing System
 
+* [Case Study](./case-studies/ticketing-system/README.md)
+* [Diagram (PNG)](./case-studies/ticketing-system/diagram.png)
 
-Each includes:
+#### 🔔 Notification System
 
-* Requirements
-* Architecture
-* Data flow
-* Trade-offs
+* [Case Study](./case-studies/notification-system/README.md)
+* [Diagram (PNG)](./case-studies/notification-system/diagram.png)
 
 ---
 
 ### 🎤 Interview Guide
 
-*  [How to approach system design interviews](interview-guide/how-to-approach.md)
-*  [Common questions](interview-guide/common-questions.md)
-*  [Answer framework](interview-guide/answer-framework.md)
+Learn how to **approach and answer system design questions**:
+
+* 🧭 [How to Approach](./interview-guide/how-to-approach.md)
+  Step-by-step method to structure answers
+
+* ❓ [Common Questions](./interview-guide/common-questions.md)
+  Frequently asked system design & backend questions
+
+* 🧠 [Answer Framework](./interview-guide/answer-framework.md)
+  A reusable structure to answer any design problem
 
 ---
 
-### 🧠 Q&A
+### 🧠 Q&A (Deep Dive)
 
-Curated system design and backend interview questions with refined answers.
+Refined answers to common backend and system design topics:
+
+* [System Design Q&A](./interview-prep/system-design-qna.md)
 
 ---
 
-### 🧑‍💼 [Interview Feedback](interview-prep/interview-feedback.md)
+### 🧑‍💼 Interview Feedback
 
-Simulates how interviewers evaluate candidates:
+Understand how interviewers evaluate you:
 
-* Hire / No-hire criteria
+* [Hire / No-Hire Guide](./interview-prep/interview-feedback.md)
+
+Includes:
+
+* Evaluation criteria
 * Common mistakes
-* Self-evaluation checklist
+* Self-assessment checklist
 
 ---
 
-### 📎 [Resources](resources)
+### 📎 Resources
 
-Curated links and books for deeper learning.
+Curated learning materials:
+
+* [Useful Links](./resources/useful-links.md)
+
+---
+
+## 🧪 How to Practice
+
+1. Pick a case study (e.g., Ticketing System)
+2. Use the [Answer Framework](./interview-guide/answer-framework.md)
+3. Time yourself (20–30 min)
+4. Review using the [Feedback Guide](./interview-prep/interview-feedback.md)
 
 ---
 
@@ -97,7 +133,7 @@ Curated links and books for deeper learning.
 
 * Focused on **how to think**, not just what to know
 * Structured like a **real interview process**
-* Combines **theory + practical case studies**
+* Combines **theory + practical systems**
 * Includes **evaluation mindset (hire / no-hire)**
 
 ---
@@ -105,8 +141,8 @@ Curated links and books for deeper learning.
 ## 🎯 Who Is This For?
 
 * Backend engineers preparing for system design interviews
-* Developers transitioning to mid/senior roles
-* Anyone who wants a structured way to learn system design
+* Developers moving to mid/senior roles
+* Anyone looking for a structured system design path
 
 ---
 
@@ -134,4 +170,3 @@ Feel free to:
 This repository is not about memorizing answers.
 
 👉 It’s about learning **how to think like a system designer**.
-    
